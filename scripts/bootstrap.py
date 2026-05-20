@@ -86,14 +86,14 @@ def print_stats(db: sqlite3.Connection) -> None:
     techs     = db.execute("SELECT COUNT(DISTINCT technology) FROM company_tech_stack").fetchone()[0]
     keywords  = db.execute("SELECT COUNT(*) FROM company_keywords").fetchone()[0]
 
-    print("\n" + "\u2501" * 50)
+    print("\n" + "-" * 50)
     print("  MDE RAG \u2014 Bootstrap Complete")
-    print("\u2501" * 50)
+    print("-" * 50)
     print(f"  Companies indexed:   {companies:>6,}")
     print(f"  Job descriptions:    {jds:>6,}")
     print(f"  Unique technologies: {techs:>6,}")
     print(f"  Keyword entries:     {keywords:>6,}")
-    print("\u2501" * 50)
+    print("-" * 50)
 
     print("\n  Top 10 Companies by JD Coverage:")
     top = db.execute(
